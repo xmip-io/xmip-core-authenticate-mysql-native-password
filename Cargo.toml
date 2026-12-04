@@ -1,21 +1,31 @@
 [package]
-name = "xmip-template-rust"
+name = "xmip-core-authenticate-mysql-native-password"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-template-rust"
-description = "Starter template for a Rust Xmip module repository."
+repository = "https://github.com/IlleNilsson/xmip-core-authenticate-mysql-native-password"
+description = "Authenticate by mysql_native_password, the login plugin of MariaDB and older MySQL: the scramble a client answers a server's nonce with, and a far end's claim and check of it. A xmip-core-authenticate technology."
 publish.workspace = true
 
 [lib]
 path = "src/lib.rs"
 
-# Another estate crate is taken from the root's [workspace.dependencies], by
-# path, under the key the root holds for it, with what is this crate's own
-# beside it (TEMPLATE_SETUP.md, *Depending on another Xmip module*):
-#
-#     xmip-context = { workspace = true }
 [dependencies]
+# A Technology depends on its parent Capability, never the reverse
+# (repository-model.md), and on no sibling (ADR-0050 section 6): the
+# outward and inward seams (authenticate::present, authenticate::admit)
+# and the error they say.
+authenticate = { workspace = true }
+# The mechanism's type (xcore::Mechanism), which this module declares as
+# the one that implements it, and the secret it presents.
+xcore = { workspace = true }
+# The claim a client's answer is for the gates (identify::Presented) and
+# the verdict the gates are told (context::Verified).
+identify = { workspace = true }
+context = { workspace = true }
+# The estate's SHA-1 (codec::sha1), which the plugin is defined over; its
+# comparison in constant time; and the hexadecimal a claim's proof is in.
+codec = { workspace = true }
 
 [lints]
 workspace = true
